@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate strong, secure passwords instantly. Customize length, character types, and complexity with our modern password generator." />
+  <title>PassForge — Secure Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <header class="page-header" role="banner">
+    <div class="logo">
+      <div class="logo-icon" aria-hidden="true">🔐</div>
+      <span style="font-size:1.2rem;font-weight:700;letter-spacing:-0.3px;">PassForge</span>
+    </div>
+    <h1>Secure Password Generator</h1>
+    <p>Create cryptographically strong passwords in one click</p>
+  </header>
+
+  <!-- ── Main Card ───────────────────────────────────── -->
+  <main>
+    <div class="card" role="main">
+
+      <!-- Password Output -->
+      <p class="section-label">Generated Password</p>
+      <div class="password-row" role="group" aria-label="Generated password area">
+        <input
+          id="passwordDisplay"
+          type="text"
+          readonly
+          aria-label="Generated password"
+          placeholder="Click Generate to create a password…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="copyBtn" class="copy-btn" aria-label="Copy password to clipboard" title="Copy to clipboard">
+          <!-- Clipboard icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+          </svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <!-- Strength Indicator -->
+      <div id="strengthRow" class="strength-row" aria-live="polite" aria-label="Password strength indicator">
+        <div class="strength-bars" aria-hidden="true">
+          <div class="strength-bar"></div>
+          <div class="strength-bar"></div>
+          <div class="strength-bar"></div>
+          <div class="strength-bar"></div>
+        </div>
+        <span id="strengthLabel" class="strength-label"></span>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <!-- Length Slider -->
+      <div class="slider-section" aria-label="Password length">
+        <div class="slider-header">
+          <span class="label">Password Length</span>
+          <span id="lengthValue" aria-live="polite" aria-label="Selected length">16</span>
+        </div>
+        <input
+          id="lengthSlider"
+          type="range"
+          min="6"
+          max="30"
+          value="16"
+          step="1"
+          aria-label="Password length slider"
+          aria-valuemin="6"
+          aria-valuemax="30"
+          aria-valuenow="16"
+        />
+        <div class="slider-bounds" aria-hidden="true">
+          <span>6</span>
+          <span>30</span>
+        </div>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <!-- Character Type Options -->
+      <p class="section-label">Character Types</p>
+      <div class="options-grid" role="group" aria-label="Character type options">
+
+        <label class="checkbox-item" for="chkUppercase">
+          <input type="checkbox" id="chkUppercase" checked aria-label="Include uppercase letters" />
+          <span class="cb-text">Uppercase</span>
+          <span class="cb-badge">A–Z</span>
+        </label>
+
+        <label class="checkbox-item" for="chkLowercase">
+          <input type="checkbox" id="chkLowercase" checked aria-label="Include lowercase letters" />
+          <span class="cb-text">Lowercase</span>
+          <span class="cb-badge">a–z</span>
+        </label>
+
+        <label class="checkbox-item" for="chkNumbers">
+          <input type="checkbox" id="chkNumbers" checked aria-label="Include numbers" />
+          <span class="cb-text">Numbers</span>
+          <span class="cb-badge">0–9</span>
+        </label>
+
+        <label class="checkbox-item" for="chkSymbols">
+          <input type="checkbox" id="chkSymbols" aria-label="Include symbols" />
+          <span class="cb-text">Symbols</span>
+          <span class="cb-badge">!@#…</span>
+        </label>
+
+      </div>
+
+      <!-- Generate Button -->
+      <button id="generateBtn" class="generate-btn" aria-label="Generate a new secure password">
+        <!-- Refresh icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
+        Generate Password
+      </button>
+
+    </div><!-- /card -->
+  </main>
+
+  <!-- ── Toast Notification ───────────────────────────── -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-dot"></div>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
